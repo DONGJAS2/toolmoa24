@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toolmoa24.com/sitemap.xml

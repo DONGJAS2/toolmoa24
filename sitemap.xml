@@ -26,4 +26,54 @@
   <url><loc>https://toolmoa24.com/guide-pdf</loc></url>
   <url><loc>https://toolmoa24.com/guide-text</loc></url>
   <url><loc>https://toolmoa24.com/guide-share</loc></url>
+  <url><loc>https://toolmoa24.com/dedup-lines</loc></url>
+  <url><loc>https://toolmoa24.com/sort-lines</loc></url>
+  <url><loc>https://toolmoa24.com/reverse-lines</loc></url>
+  <url><loc>https://toolmoa24.com/number-lines</loc></url>
+  <url><loc>https://toolmoa24.com/strip-numbering</loc></url>
+  <url><loc>https://toolmoa24.com/trim-spaces</loc></url>
+  <url><loc>https://toolmoa24.com/blank-lines</loc></url>
+  <url><loc>https://toolmoa24.com/replace-text</loc></url>
+  <url><loc>https://toolmoa24.com/literal-find</loc></url>
+  <url><loc>https://toolmoa24.com/line-compare</loc></url>
+  <url><loc>https://toolmoa24.com/word-frequency</loc></url>
+  <url><loc>https://toolmoa24.com/extract-email</loc></url>
+  <url><loc>https://toolmoa24.com/extract-url</loc></url>
+  <url><loc>https://toolmoa24.com/extract-number</loc></url>
+  <url><loc>https://toolmoa24.com/case-convert</loc></url>
+  <url><loc>https://toolmoa24.com/title-case</loc></url>
+  <url><loc>https://toolmoa24.com/name-convert</loc></url>
+  <url><loc>https://toolmoa24.com/hangul-initial</loc></url>
+  <url><loc>https://toolmoa24.com/unicode-normalize</loc></url>
+  <url><loc>https://toolmoa24.com/utf8-hex</loc></url>
+  <url><loc>https://toolmoa24.com/hex-utf8</loc></url>
+  <url><loc>https://toolmoa24.com/url-codec</loc></url>
+  <url><loc>https://toolmoa24.com/base64-codec</loc></url>
+  <url><loc>https://toolmoa24.com/json-format</loc></url>
+  <url><loc>https://toolmoa24.com/csv-to-json</loc></url>
+  <url><loc>https://toolmoa24.com/json-to-csv</loc></url>
+  <url><loc>https://toolmoa24.com/tsv-to-csv</loc></url>
+  <url><loc>https://toolmoa24.com/html-escape</loc></url>
+  <url><loc>https://toolmoa24.com/query-builder</loc></url>
+  <url><loc>https://toolmoa24.com/query-parser</loc></url>
+  <url><loc>https://toolmoa24.com/uuid-list</loc></url>
+  <url><loc>https://toolmoa24.com/sha256-text</loc></url>
+  <url><loc>https://toolmoa24.com/unix-time</loc></url>
+  <url><loc>https://toolmoa24.com/rgb-hex</loc></url>
+  <url><loc>https://toolmoa24.com/hex-rgb</loc></url>
+  <url><loc>https://toolmoa24.com/css-gradient</loc></url>
+  <url><loc>https://toolmoa24.com/css-shadow</loc></url>
+  <url><loc>https://toolmoa24.com/markdown-table</loc></url>
+  <url><loc>https://toolmoa24.com/markdown-checklist</loc></url>
+  <url><loc>https://toolmoa24.com/filename-clean</loc></url>
+  <url><loc>https://toolmoa24.com/extension-list</loc></url>
+  <url><loc>https://toolmoa24.com/url-slug</loc></url>
+  <url><loc>https://toolmoa24.com/chunk-list</loc></url>
+  <url><loc>https://toolmoa24.com/number-sequence</loc></url>
+  <url><loc>https://toolmoa24.com/repeat-text</loc></url>
+  <url><loc>https://toolmoa24.com/chapter-time</loc></url>
+  <url><loc>https://toolmoa24.com/list-to-columns</loc></url>
+  <url><loc>https://toolmoa24.com/vcard-create</loc></url>
+  <url><loc>https://toolmoa24.com/ics-event</loc></url>
+  <url><loc>https://toolmoa24.com/line-wrap</loc></url>
 </urlset>

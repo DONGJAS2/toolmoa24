@@ -66,3 +66,46 @@ async function run(){const id=++serial;msg.textContent='처리 중';out.value=''
 frm.addEventListener('submit',e=>{e.preventDefault();run()});frm.addEventListener('reset',()=>setTimeout(run,0));copy.onclick=async()=>{if(!out.value)return;try{await navigator.clipboard.writeText(out.value);msg.textContent='복사했습니다.'}catch{out.focus();out.select();msg.textContent='결과를 선택했습니다. 복사 단축키를 이용하세요.'}};download.onclick=()=>{const ext=({ 'ics-event':'ics','vcard-create':'vcf','json-format':'json','csv-to-json':'json','json-to-csv':'csv','tsv-to-csv':'csv','markdown-table':'md','markdown-checklist':'md'})[config.key]||'txt';const blob=new Blob([out.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=config.key+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};run()
 })();
 }
+;(function setup(cfg) {
+  if(location.origin!==cfg.origin) return;
+  const canonicalNode=document.querySelector('link[rel="canonical"]');
+  if(!canonicalNode) return;
+  const actual=location.pathname.replace(/^\/|\/$/g,'').replace(/\.html$/,'');
+  if(!Object.hasOwn(cfg.titles,actual)||canonicalNode.href!==cfg.origin+'/'+actual) return;
+  const canonical=canonicalNode.href;
+  if(!location.search&&!location.hash&&!document.querySelector('script[src*="pagead/js/adsbygoogle.js"]')){
+    const ad=document.createElement('script');ad.async=true;ad.crossOrigin='anonymous';ad.referrerPolicy='no-referrer';ad.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+cfg.publisher;document.head.append(ad);
+  }
+  const main=document.querySelector('main'),footer=document.querySelector('footer div')||document.querySelector('footer');
+  if(!main||!footer||document.getElementById('moaStatsPrompt'))return;
+  const key=cfg.brand+'-visit-stats-v1';
+  let frame=null;
+  const panel=document.createElement('aside');panel.className='panel';panel.id='moaStatsPrompt';panel.hidden=true;panel.setAttribute('aria-labelledby','moaStatsTitle');
+  const h=document.createElement('h2');h.id='moaStatsTitle';h.textContent='방문 통계 쿠키';
+  const p=document.createElement('p');p.textContent='동의하면 Google 애널리틱스로 페이지 방문을 집계합니다. '+cfg.mode+'는 방문 통계에 포함하지 않습니다. 거절해도 기능은 그대로 이용할 수 있습니다. 광고 쿠키와는 별도입니다.';
+  const actions=document.createElement('div');actions.className='actions';
+  function button(label){const x=document.createElement('button');x.type='button';x.className='secondary';x.textContent=label;return x;}
+  const no=button('거절'),yes=button('동의'),settings=button('통계 쿠키 설정');
+  settings.setAttribute('aria-controls',panel.id);settings.setAttribute('aria-expanded','false');
+  actions.append(no,yes);panel.append(h,p,actions);main.append(panel);footer.append(settings);
+  function saved(){try{return localStorage.getItem(key)}catch{return null}}
+  function show(open){panel.hidden=!open;settings.setAttribute('aria-expanded',String(open));}
+  function start(){
+    if(frame)return;
+    frame=document.createElement('iframe');frame.hidden=true;frame.title='페이지 방문 통계';frame.referrerPolicy='no-referrer';frame.dataset.canonical=canonical;frame.dataset.statsAllowed='yes';frame.src='/moa-visit';document.body.append(frame);
+  }
+  function stop(){
+    if(frame){try{frame.contentWindow['ga-disable-'+cfg.id]=true}catch{}frame.remove();frame=null}
+    try{for(const name of ['_ga','_ga_'+cfg.id.slice(2)])document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax'}catch{}
+  }
+  function apply(choice){
+    const accepted=choice==='yes',declined=choice==='no';yes.setAttribute('aria-pressed',String(accepted));no.setAttribute('aria-pressed',String(declined));settings.textContent='통계 쿠키 설정'+(accepted?' · 동의':declined?' · 거절':'');show(!accepted&&!declined);
+    if(accepted)start();else if(frame||declined)stop();
+  }
+  function choose(choice){try{localStorage.setItem(key,choice)}catch{}apply(choice);settings.focus();}
+  yes.onclick=()=>choose('yes');no.onclick=()=>choose('no');
+  settings.onclick=()=>{show(true);no.focus();};
+  addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(saved())});
+  addEventListener('pageshow',e=>{if(e.persisted)apply(saved())});
+  apply(saved());
+})({"id":"G-1CV1XVZ0NC","brand":"도구모아24","mode":"입력 문서, 파일, 변환 결과","origin":"https://toolmoa24.com","publisher":"ca-pub-9264947296424606","titles":{"html-escape":"HTML 특수문자 이스케이프 | 도구모아24","extract-url":"웹 주소 추출기 | 도구모아24","hex-utf8":"16진수 UTF-8 디코더 | 도구모아24","json-format":"JSON 형식 정리 및 검사 | 도구모아24","strip-numbering":"목록 번호 제거 | 도구모아24","list-to-columns":"목록을 열 단위 표로 변환 | 도구모아24","chunk-list":"목록 일정 개수씩 나누기 | 도구모아24","replace-text":"문자열 일괄 바꾸기 | 도구모아24","number-sequence":"일정 간격 숫자 목록 생성 | 도구모아24","blank-lines":"빈 줄 제거 | 도구모아24","hangul-initial":"한글 초성 추출기 | 도구모아24","trim-spaces":"줄 앞뒤 공백 정리 | 도구모아24","extract-email":"이메일 주소 추출기 | 도구모아24","repeat-text":"텍스트 반복 생성 | 도구모아24","query-builder":"URL 쿼리 파라미터 만들기 | 도구모아24","line-compare":"두 목록 차이 비교 | 도구모아24","sha256-text":"텍스트 SHA-256 체크섬 | 도구모아24","literal-find":"문자열 등장 횟수 찾기 | 도구모아24","css-shadow":"CSS 박스 그림자 생성기 | 도구모아24","tsv-to-csv":"탭 구분 표를 CSV로 변환 | 도구모아24","json-to-csv":"JSON 배열을 CSV로 바꾸기 | 도구모아24","case-convert":"영문 대소문자 변환 | 도구모아24","vcard-create":"연락처 vCard 파일 만들기 | 도구모아24","hex-rgb":"HEX 색상 RGB 변환기 | 도구모아24","rgb-hex":"RGB 색상 HEX 변환기 | 도구모아24","url-slug":"페이지 주소 슬러그 생성 | 도구모아24","chapter-time":"영상 챕터 타임코드 정리 | 도구모아24","markdown-table":"Markdown 표 생성기 | 도구모아24","title-case":"영문 제목 첫 글자 변환 | 도구모아24","uuid-list":"UUID v4 목록 생성 | 도구모아24","word-frequency":"단어 빈도 분석기 | 도구모아24","base64-codec":"텍스트 Base64 변환 | 도구모아24","css-gradient":"CSS 선형 그라데이션 만들기 | 도구모아24","reverse-lines":"줄 순서 뒤집기 | 도구모아24","number-lines":"목록 줄 번호 붙이기 | 도구모아24","filename-clean":"파일명 금지문자 정리 | 도구모아24","extension-list":"파일 확장자 목록 분류 | 도구모아24","url-codec":"URL 인코딩·디코딩 | 도구모아24","csv-to-json":"CSV를 JSON으로 바꾸기 | 도구모아24","unix-time":"Unix 시간 UTC·한국시간 변환 | 도구모아24","unicode-normalize":"유니코드 정규화 비교 | 도구모아24","line-wrap":"긴 문장 줄 길이 제한 | 도구모아24","markdown-checklist":"Markdown 체크리스트 생성 | 도구모아24","ics-event":"일정 ICS 파일 만들기 | 도구모아24","utf8-hex":"UTF-8 16진수 변환 | 도구모아24","name-convert":"camel·snake·kebab 이름 변환 | 도구모아24","query-parser":"URL 쿼리 파라미터 분석 | 도구모아24","dedup-lines":"중복 줄 제거 | 도구모아24","sort-lines":"가나다·알파벳 줄 정렬 | 도구모아24","extract-number":"문장 속 숫자 추출기 | 도구모아24"}});

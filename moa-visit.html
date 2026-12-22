@@ -1,0 +1,20 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>페이지 방문 통계</title></head><body><script>(function count(cfg) {
+  if(location.origin!==cfg.origin||location.search||location.hash||window.top===window.self)return;
+  const frame=window.frameElement;
+  if(!frame||!frame.isConnected||frame.dataset.statsAllowed!=='yes'||parent.location.origin!==cfg.origin)return;
+  const canonical=frame.dataset.canonical;
+  if(typeof canonical!=='string'||!canonical.startsWith(cfg.origin+'/'))return;
+  const slug=canonical.slice(cfg.origin.length+1);
+  if(!Object.hasOwn(cfg.titles,slug))return;
+  if(parent.document.querySelector('link[rel="canonical"]')?.href!==canonical)return;
+  try{if(localStorage.getItem(cfg.brand+'-visit-stats-v1')==='no')return}catch{}
+  const page={page_title:cfg.titles[slug],page_location:canonical,page_referrer:'',ignore_referrer:true};
+  window.dataLayer=[];
+  const gtag=window.gtag=function(){dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('set',{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('js',new Date());
+  gtag('config',cfg.id,{...page,send_page_view:false,cookie_domain:'none',cookie_path:'/',cookie_expires:15552000,cookie_update:false,cookie_flags:'SameSite=Lax;Secure'});
+  gtag('event','page_view',{...page,send_to:cfg.id});
+  const tag=document.createElement('script');tag.async=true;tag.referrerPolicy='no-referrer';tag.src='https://www.googletagmanager.com/gtag/js?id='+cfg.id;document.head.append(tag);
+})({"id":"G-1CV1XVZ0NC","brand":"도구모아24","mode":"입력 문서, 파일, 변환 결과","origin":"https://toolmoa24.com","publisher":"ca-pub-9264947296424606","titles":{"html-escape":"HTML 특수문자 이스케이프 | 도구모아24","extract-url":"웹 주소 추출기 | 도구모아24","hex-utf8":"16진수 UTF-8 디코더 | 도구모아24","json-format":"JSON 형식 정리 및 검사 | 도구모아24","strip-numbering":"목록 번호 제거 | 도구모아24","list-to-columns":"목록을 열 단위 표로 변환 | 도구모아24","chunk-list":"목록 일정 개수씩 나누기 | 도구모아24","replace-text":"문자열 일괄 바꾸기 | 도구모아24","number-sequence":"일정 간격 숫자 목록 생성 | 도구모아24","blank-lines":"빈 줄 제거 | 도구모아24","hangul-initial":"한글 초성 추출기 | 도구모아24","trim-spaces":"줄 앞뒤 공백 정리 | 도구모아24","extract-email":"이메일 주소 추출기 | 도구모아24","repeat-text":"텍스트 반복 생성 | 도구모아24","query-builder":"URL 쿼리 파라미터 만들기 | 도구모아24","line-compare":"두 목록 차이 비교 | 도구모아24","sha256-text":"텍스트 SHA-256 체크섬 | 도구모아24","literal-find":"문자열 등장 횟수 찾기 | 도구모아24","css-shadow":"CSS 박스 그림자 생성기 | 도구모아24","tsv-to-csv":"탭 구분 표를 CSV로 변환 | 도구모아24","json-to-csv":"JSON 배열을 CSV로 바꾸기 | 도구모아24","case-convert":"영문 대소문자 변환 | 도구모아24","vcard-create":"연락처 vCard 파일 만들기 | 도구모아24","hex-rgb":"HEX 색상 RGB 변환기 | 도구모아24","rgb-hex":"RGB 색상 HEX 변환기 | 도구모아24","url-slug":"페이지 주소 슬러그 생성 | 도구모아24","chapter-time":"영상 챕터 타임코드 정리 | 도구모아24","markdown-table":"Markdown 표 생성기 | 도구모아24","title-case":"영문 제목 첫 글자 변환 | 도구모아24","uuid-list":"UUID v4 목록 생성 | 도구모아24","word-frequency":"단어 빈도 분석기 | 도구모아24","base64-codec":"텍스트 Base64 변환 | 도구모아24","css-gradient":"CSS 선형 그라데이션 만들기 | 도구모아24","reverse-lines":"줄 순서 뒤집기 | 도구모아24","number-lines":"목록 줄 번호 붙이기 | 도구모아24","filename-clean":"파일명 금지문자 정리 | 도구모아24","extension-list":"파일 확장자 목록 분류 | 도구모아24","url-codec":"URL 인코딩·디코딩 | 도구모아24","csv-to-json":"CSV를 JSON으로 바꾸기 | 도구모아24","unix-time":"Unix 시간 UTC·한국시간 변환 | 도구모아24","unicode-normalize":"유니코드 정규화 비교 | 도구모아24","line-wrap":"긴 문장 줄 길이 제한 | 도구모아24","markdown-checklist":"Markdown 체크리스트 생성 | 도구모아24","ics-event":"일정 ICS 파일 만들기 | 도구모아24","utf8-hex":"UTF-8 16진수 변환 | 도구모아24","name-convert":"camel·snake·kebab 이름 변환 | 도구모아24","query-parser":"URL 쿼리 파라미터 분석 | 도구모아24","dedup-lines":"중복 줄 제거 | 도구모아24","sort-lines":"가나다·알파벳 줄 정렬 | 도구모아24","extract-number":"문장 속 숫자 추출기 | 도구모아24"}});</script></body></html>

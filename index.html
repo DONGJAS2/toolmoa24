@@ -70,14 +70,16 @@ button[data-cat="새 도구"][aria-pressed=true]::before{background:#fff}
  .filters button:nth-child(n+5){grid-column:span 4}
  .filters button[data-cat="새 도구"]{gap:4px}
 }
+
+.recent{margin:20px 0 0;background:white;border:1px solid var(--line);border-radius:16px;padding:15px 18px}.recent .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.recent h2{font-size:16px}.recent button{padding:5px 10px;font-size:12px}.recent ul{list-style:none;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px;padding:0}.recent li a{display:block;border:1px solid var(--line);border-radius:10px;padding:7px 12px;text-decoration:none;font-size:14px}.recent li a:hover{background:var(--tint)}.skip{position:fixed;left:12px;top:-60px;background:#fff;padding:12px;border-radius:8px;z-index:99}.skip:focus{top:12px}
 </style>
 <link rel="alternate" hreflang="ko" href="https://toolmoa24.com/"><link rel="alternate" hreflang="en" href="https://toolmoa24.com/en/"><link rel="alternate" hreflang="x-default" href="https://toolmoa24.com/"></head>
-<body>
+<body><a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap">
 <a class="brand" href="https://toolmoa24.com/"><i class="mark" aria-hidden="true"><b></b><b></b><b></b><b></b></i>도구모아24</a>
 <div class="links"><a href="#about">사이트 소개</a><a href="https://calcmoa24.com/">계산모아24 ↗</a></div>
 </div></header><div aria-label="언어 선택 / Language" role="navigation" style="display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:8px 4%;background:#fff;border-bottom:1px solid #dce3e9;font:14px/1.4 system-ui,sans-serif;color:#26384a"><span lang="ko" aria-current="page" style="padding:6px 11px;border-radius:7px;background:#e9eef4;font-weight:700">한국어</span><a lang="en" hreflang="en" href="/en/" style="padding:5px 11px;border:1px solid #bac8d4;border-radius:7px;text-decoration:none;font-weight:700;color:#164d85;background:white">English</a></div>
-<main>
+<main id="main">
 <section class="hero">
 <div>
 <h1>필요한 온라인 도구, 한곳에서.</h1>
@@ -109,7 +111,7 @@ button[data-cat="새 도구"][aria-pressed=true]::before{background:#fff}
 <path d="M173 137L181 186L193 174L208 195L218 187L202 167L219 162Z" fill="#21284f" stroke="#fff" stroke-linejoin="round" stroke-width="4"></path>
 </svg>
 </section>
-<div class="filters">
+<section class="recent" id="recentTools" aria-labelledby="recentTitle" hidden><div class="row"><h2 id="recentTitle">최근 사용한 도구</h2><button type="button" id="clearRecent">기록 삭제</button></div><ul id="recentList"></ul><p id="recentStatus" role="status" class="help"></p></section><div class="filters">
 <nav aria-label="카테고리">
 <button type="button" data-cat="전체" aria-pressed="true">전체</button>
 <button type="button" data-cat="새 도구" aria-pressed="false">새 도구</button>
@@ -274,8 +276,8 @@ button[data-cat="새 도구"][aria-pressed=true]::before{background:#fff}
 <article data-group="텍스트" data-search="긴 문장 줄 길이 제한 공백 없이 길어진 문장을 지정 문자 수 단위로 줄바꿈합니다." data-new="true"><div class="top"><span class="tile">↔</span>텍스트</div><h2><a href="/line-wrap">긴 문장 줄 길이 제한</a></h2><p>공백 없이 길어진 문장을 지정 문자 수 단위로 줄바꿈합니다.</p></article>
 </div>
 <div id="empty" hidden><p>다른 검색어를 입력하거나 카테고리를 바꿔 보세요.</p><button id="reset" type="button">전체 도구 보기</button></div>
-<section class="info" id="editorial-guide"><h2>실전 도구 사용 가이드</h2><p>파일 제출, 문서 정리, 사진 공유처럼 자주 겪는 작업을 예제로 따라 해 보세요. 원본은 별도로 보관한 뒤 필요한 도구를 선택하세요.</p><p><a href="guide.html">전체 가이드 보기</a></p><ul><li><a href="guide-image.html">제출용 사진 용량과 크기 맞추기</a><p>사진 제출 조건에 맞춰 해상도, 파일 형식, 용량을 순서대로 확인하는 방법.</p></li><li><a href="guide-pdf.html">PDF 서류를 제출 순서대로 정리하기</a><p>여러 PDF와 촬영한 증빙을 제출용 한 파일로 정리하는 실제 작업 예시.</p></li><li><a href="guide-text.html">복사한 글의 줄바꿈과 글자 수 정리하기</a><p>문장과 목록을 망가뜨리지 않고 복사한 텍스트를 제출용으로 정리하는 법.</p></li><li><a href="guide-share.html">QR 코드와 공유용 이미지 만들기</a><p>QR 링크와 공개 이미지의 주소, 가독성, 개인정보를 확인하는 실전 체크.</p></li></ul></section><section class="info" id="about"><h2>도구모아24 소개</h2><p>설치 없이 쓸 수 있는 무료 온라인 도구를 모았습니다. 검색창에 ‘서명’이나 ‘사진 자르기’처럼 하고 싶은 작업을 입력하거나, ‘새 도구’를 눌러 최근 추가된 도구를 확인하세요.</p><p>생활 및 금융 계산기는 <a href="https://calcmoa24.com/">계산모아24</a>에서 이용할 수 있습니다.</p></section>
-<section class="info" id="privacy"><h2>개인정보 안내</h2><p>새로 추가된 50개 서비스에서는 방문 통계 쿠키 동의를 별도로 선택할 수 있습니다. 동의한 경우에만 Google 애널리틱스에서 정해진 서비스의 대표 주소와 페이지 제목으로 조회수를 집계합니다. 입력 문서, 파일, 변환 결과는 통계 이벤트에 보내지 않습니다. 각 신규 서비스의 하단 통계 쿠키 설정에서 선택을 변경할 수 있습니다. 광고 쿠키와는 별도이며, Google 애드센스 광고 코드도 포함됩니다.</p><p>현재 대표 페이지에는 회원가입, 파일 업로드 또는 개인정보 입력 양식이 없습니다. 호스팅 서비스는 보안 및 운영을 위해 접속 정보를 처리할 수 있습니다. Google Analytics를 통해 방문 및 이용 현황을 측정하며 Google 광고 스크립트를 사용합니다. Google 및 광고 파트너는 쿠키와 유사 기술을 사용할 수 있습니다.</p><p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 데이터 사용 안내</a> · <a href="https://myadcenter.google.com/">광고 설정</a></p></section></main>
+<section class="info" id="editorial-guide"><h2>실전 도구 사용 가이드</h2><p>파일 제출, 문서 정리, 사진 공유처럼 자주 겪는 작업을 예제로 따라 해 보세요. 원본은 별도로 보관한 뒤 필요한 도구를 선택하세요.</p><p><a href="guide.html">전체 가이드 보기</a></p><ul><li><a href="guide-image.html">제출용 사진 용량과 크기 맞추기</a><p>사진 제출 조건에 맞춰 해상도, 파일 형식, 용량을 순서대로 확인하는 방법.</p></li><li><a href="guide-pdf.html">PDF 서류를 제출 순서대로 정리하기</a><p>여러 PDF와 촬영한 증빙을 제출용 한 파일로 정리하는 실제 작업 예시.</p></li><li><a href="guide-text.html">복사한 글의 줄바꿈과 글자 수 정리하기</a><p>문장과 목록을 망가뜨리지 않고 복사한 텍스트를 제출용으로 정리하는 법.</p></li><li><a href="guide-share.html">QR 코드와 공유용 이미지 만들기</a><p>QR 링크와 공개 이미지의 주소, 가독성, 개인정보를 확인하는 실전 체크.</p></li><li><a href="/guide-data">CSV·JSON 데이터 변환과 검증</a><p>스프레드시트의 목록을 CSV와 JSON으로 옮길 때 열 제목, 쉼표, 숫자 문자열, 엑셀 수식 등을 안전하게 확인하는 방법.</p></li><li><a href="/guide-url">안전하게 URL 쿼리와 QR 코드 만들기</a><p>주소에 검색어와 캠페인 구분값을 붙이고, 인코딩 오류와 개인정보 노출을 확인한 뒤 QR 코드로 공유하는 실전 방법.</p></li></ul></section><section class="info" id="about"><h2>도구모아24 소개</h2><p>설치 없이 쓸 수 있는 무료 온라인 도구를 모았습니다. 검색창에 ‘서명’이나 ‘사진 자르기’처럼 하고 싶은 작업을 입력하거나, ‘새 도구’를 눌러 최근 추가된 도구를 확인하세요.</p><p>생활 및 금융 계산기는 <a href="https://calcmoa24.com/">계산모아24</a>에서 이용할 수 있습니다.</p></section>
+<section class="info" id="privacy"><h2>개인정보 안내</h2><p>새로 추가된 50개 서비스에서는 방문 통계 쿠키 동의를 별도로 선택할 수 있습니다. 동의한 경우에만 Google 애널리틱스에서 정해진 서비스의 대표 주소와 페이지 제목으로 조회수를 집계합니다. 입력 문서, 파일, 변환 결과는 통계 이벤트에 보내지 않습니다. 각 신규 서비스의 하단 통계 쿠키 설정에서 선택을 변경할 수 있습니다. 광고 쿠키와는 별도이며, Google 애드센스 광고 코드도 포함됩니다.</p><p>최근 사용한 도구 목록은 도구 주소만 이 브라우저에 저장합니다. 검색어, 입력 내용과 파일은 기록하지 않습니다. 최근 사용한 도구 영역의 기록 삭제 버튼으로 지울 수 있습니다.</p><p>현재 대표 페이지에는 회원가입, 파일 업로드 또는 개인정보 입력 양식이 없습니다. 호스팅 서비스는 보안 및 운영을 위해 접속 정보를 처리할 수 있습니다. Google Analytics를 통해 방문 및 이용 현황을 측정하며 Google 광고 스크립트를 사용합니다. Google 및 광고 파트너는 쿠키와 유사 기술을 사용할 수 있습니다.</p><p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google 데이터 사용 안내</a> · <a href="https://myadcenter.google.com/">광고 설정</a></p></section></main>
 <footer>도구모아24 · <a href="#privacy">개인정보 안내</a></footer>
 
 <script>
@@ -287,6 +289,14 @@ button[data-cat="새 도구"][aria-pressed=true]::before{background:#fff}
   const empty = document.querySelector('#empty');
   const normal = s => s.normalize('NFKC').toLowerCase().replace(/피디에프/g,'pdf').replace(/큐알/g,'qr').replace(/[\s·.,_→>\-]+/g,'');
   const keys = cards.map(card => normal(card.textContent + ' ' + card.dataset.search));
+  const recentKey='toolmoa24.recent.v1', recent=document.getElementById('recentTools'), recentList=document.getElementById('recentList');
+  const choices=new Map(cards.map(c=>{const a=c.querySelector('h2 a');return [a.origin===location.origin?a.pathname:a.href,a]}));
+  function readRecent(){try{const a=JSON.parse(localStorage.getItem(recentKey)||'[]');return Array.isArray(a)?a.filter(x=>choices.has(x)).slice(0,8):[]}catch{return []}}
+  function renderRecent(){recentList.replaceChildren();for(const path of new Set(readRecent())){const src=choices.get(path),li=document.createElement('li'),a=document.createElement('a');a.href=src.href;a.textContent=src.textContent;li.append(a);recentList.append(li)}recent.hidden=!recentList.children.length}
+  function remember(path){try{localStorage.setItem(recentKey,JSON.stringify([path,...readRecent().filter(x=>x!==path)].slice(0,8)));renderRecent()}catch{}}
+  for(const [path,a] of choices)a.addEventListener('click',()=>remember(path));
+  document.getElementById('clearRecent').onclick=()=>{try{localStorage.removeItem(recentKey)}catch{}renderRecent();q.focus()};
+  window.addEventListener('pageshow',renderRecent);window.addEventListener('storage',e=>{if(e.key===recentKey||e.key===null)renderRecent()});renderRecent();
   let category = '전체';
   function update() {
     const terms = q.value.trim().split(/\s+/).map(normal).filter(Boolean);

@@ -4,7 +4,7 @@ function add(key,title,group,desc,input,aux,expected,run,note,auxLabel='추가 �
 const lines=s=>s.replace(/\r\n?/g,'\n').split('\n'), present=s=>lines(s).filter(x=>x.trim()), n=(s,min,max)=>{const v=Number(s);if(!s.trim()||!Number.isInteger(v)||v<min||v>max)throw Error(min+'~'+max+' 사이 정수를 입력하세요.');return v}, need=s=>{if(!s.trim())throw Error('입력값이 필요합니다.');return s}, alphabet='abcdefghijklmnopqrstuvwxyz';
 const csvParse=(s,sep=',')=>{let out=[],r=[],v='',quoted=false,after=false;const end=()=>{r.push(v);out.push(r);r=[];v='';after=false};for(let i=0;i<s.length;i++){let c=s[i];if(quoted){if(c==='"'){if(s[i+1]==='"'){v+='"';i++}else{quoted=false;after=true}}else v+=c;continue}if(c===sep){r.push(v);v='';after=false}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;end()}else if(c==='"'&&!v&&!after)quoted=true;else if(after)throw Error('닫힌 인용부호 뒤에 잘못된 문자가 있습니다.');else if(c==='"')throw Error('인용부호 형식을 확인하세요.');else v+=c}if(quoted)throw Error('닫히지 않은 인용부호가 있습니다.');if(v||r.length||after)end();return out}
 const csvQuote=s=>{s=String(s??'');return /[",\n\r]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}, csvOut=rows=>rows.map(r=>r.map(csvQuote).join(',')).join('\n');
-const table=s=>{const r=csvParse(s);if(!r.length||r.some(x=>x.length!==r[0].length))throw Error('열 수가 일정한 CSV 데이터를 입력하세요.');return r}
+const table=s=>{const r=csvParse(s.replace(/^\uFEFF/,''));if(!r.length||r.some(x=>x.length!==r[0].length))throw Error('열 수가 일정한 CSV 데이터를 입력하세요.');return r}
 const words=s=>s.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu)||[];
 add('dedup-lines','중복 줄 제거','텍스트','같은 줄을 처음 나온 순서대로 한 번만 남깁니다.','사과\n배\n사과\n포도','','사과\n배\n포도',s=>[...new Set(lines(s))].join('\n'),'대소문자와 공백이 다르면 별도 항목으로 유지합니다.');
 add('sort-lines','가나다·알파벳 줄 정렬','텍스트','줄 단위 목록을 한국어 정렬 규칙으로 오름차순 정리합니다.','다\n가\n나','','가\n나\n다',s=>lines(s).sort((a,b)=>a.localeCompare(b,'ko',{numeric:true})).join('\n'),'숫자가 들어간 항목은 숫자 정렬 옵션을 사용합니다. 같은 키의 순서는 유지됩니다.');
@@ -15,7 +15,7 @@ add('trim-spaces','줄 앞뒤 공백 정리','텍스트','각 줄의 시작·끝
 add('blank-lines','빈 줄 제거','텍스트','내용 없는 줄만 제거하여 문서의 빈 공간을 줄입니다.','사과\n\n  \n배','','사과\n배',s=>present(s).join('\n'),'공백만 있는 줄도 제거합니다. 내용이 있는 줄의 앞뒤 공백은 그대로입니다.');
 add('replace-text','문자열 일괄 바꾸기','텍스트','찾을 문자와 바꿀 문자를 구분해 같은 문자열을 한꺼번에 바꿉니다.','빨간 사과, 빨간 꽃','빨간\n파란','파란 사과, 파란 꽃',(s,p)=>{const [a,...b]=lines(p);if(!a)throw Error('찾을 문자를 첫 줄에 입력하세요.');return s.split(a).join(b.join('\n'))},'정규식이 아닌 글자 그대로 찾습니다. 두 번째 줄을 비우면 삭제합니다.','첫 줄: 찾을 문자 / 다음 줄: 바꿀 문자');
 add('literal-find','문자열 등장 횟수 찾기','텍스트','특정 문자열이 몇 번 나오는지와 첫 위치를 확인합니다.','가나다 가나 가나다','가나','3회\n첫 위치: 1',(s,p)=>{need(p);const i=s.indexOf(p),v=s.split(p).length-1;return v+'회\n첫 위치: '+(i<0?'없음':i+1)},'겹치는 문자열은 중복해 세지 않습니다. 위치는 UTF-16 문자열 기준입니다.','찾을 문자열');
-add('line-compare','두 목록 차이 비교','텍스트','두 줄 목록에서 양쪽에 있는 항목과 한쪽에만 있는 항목을 비교합니다.','사과\n배\n포도','배\n복숭아','공통\n배\n\n첫 목록에만\n사과\n포도\n\n두 번째에만\n복숭아',(s,p)=>{let a=[...new Set(present(s))],b=[...new Set(present(p))];return '공통\n'+a.filter(x=>b.includes(x)).join('\n')+'\n\n첫 목록에만\n'+a.filter(x=>!b.includes(x)).join('\n')+'\n\n두 번째에만\n'+b.filter(x=>!a.includes(x)).join('\n')},'줄 순서 차이는 무시하고 정확히 일치하는 항목을 비교합니다.','비교할 두 번째 목록');
+add('line-compare','두 목록 차이 비교','텍스트','두 줄 목록에서 양쪽에 있는 항목과 한쪽에만 있는 항목을 비교합니다.','사과\n배\n포도','배\n복숭아','공통\n배\n\n첫 목록에만\n사과\n포도\n\n두 번째에만\n복숭아',(s,p)=>{let a=[...new Set(present(s))],b=[...new Set(present(p))],as=new Set(a),bs=new Set(b);return '공통\n'+a.filter(x=>bs.has(x)).join('\n')+'\n\n첫 목록에만\n'+a.filter(x=>!bs.has(x)).join('\n')+'\n\n두 번째에만\n'+b.filter(x=>!as.has(x)).join('\n')},'줄 순서 차이는 무시하고 정확히 일치하는 항목을 비교합니다.','비교할 두 번째 목록');
 add('word-frequency','단어 빈도 분석기','텍스트','문자·숫자 단위로 토큰을 나누고 많이 나온 낱말을 정리합니다.','사과 사과 배 포도 배','','사과\t2\n배\t2\n포도\t1',s=>{const m=new Map();for(const w of words(s.toLowerCase()))m.set(w,(m.get(w)||0)+1);return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(([x,k])=>x+'\t'+k).join('\n')},'한국어 형태소 분석은 하지 않습니다. 띄어쓰기와 구두점 기준 토큰 집계입니다.');
 add('extract-email','이메일 주소 추출기','텍스트','긴 텍스트에서 일반적인 이메일 형태의 주소만 뽑습니다.','문의: hello@example.com / test@example.org','','hello@example.com\ntest@example.org',s=>[...new Set(s.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[])].join('\n'),'주소의 실제 존재 여부와 모든 국제화 주소를 검증하지 않습니다. 개인정보는 권한 있는 경우에만 처리하세요.');
 add('extract-url','웹 주소 추출기','텍스트','문서 안의 http·https 링크를 골라 한 줄씩 정리합니다.','안내 https://example.com/a, 참고 https://example.org/','','https://example.com/a\nhttps://example.org/',s=>[...new Set((s.match(/https?:\/\/[^\s<>"']+/giu)||[]).map(x=>x.replace(/[,.!?;:)]+$/,'')))].join('\n'),'문장 끝의 일부 문장부호를 제거합니다. 링크에 접속하지 않으며 주소 자체를 검증하지 않습니다.');
@@ -61,13 +61,42 @@ if(typeof module!=='undefined')module.exports=rows;
 
 if(typeof document!=='undefined'){
 (()=>{const config=rows.find(x=>x.key===document.body.dataset.tool);if(!config)return;const frm=document.getElementById('toolForm'),input=document.getElementById('input'),arg=document.getElementById('arg'),out=document.getElementById('output'),msg=document.getElementById('msg'),copy=document.getElementById('copy'),download=document.getElementById('download');let serial=0;
-const finish=v=>{out.value=v;copy.disabled=download.disabled=!v;msg.textContent=v?'처리했습니다.':'결과가 비어 있습니다.'};
-async function run(){const id=++serial;msg.textContent='처리 중';out.value='';copy.disabled=download.disabled=true;try{if(input.value.length>150000||(arg?.value.length||0)>150000)throw Error('입력은 최대 15만 자입니다.');const res=await config.run(input.value,arg?.value||'');if(id!==serial)return;if(typeof res!=='string'||res.length>500000)throw Error('결과가 너무 큽니다. 입력을 줄여 주세요.');finish(res)}catch(e){if(id===serial)msg.textContent='입력 확인: '+(e.message||'형식을 확인해 주세요.')}} 
-frm.addEventListener('submit',e=>{e.preventDefault();run()});frm.addEventListener('reset',()=>setTimeout(run,0));copy.onclick=async()=>{if(!out.value)return;try{await navigator.clipboard.writeText(out.value);msg.textContent='복사했습니다.'}catch{out.focus();out.select();msg.textContent='결과를 선택했습니다. 복사 단축키를 이용하세요.'}};download.onclick=()=>{const ext=({ 'ics-event':'ics','vcard-create':'vcf','json-format':'json','csv-to-json':'json','json-to-csv':'csv','tsv-to-csv':'csv','markdown-table':'md','markdown-checklist':'md'})[config.key]||'txt';const blob=new Blob([out.value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=config.key+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};run()
+// Remember only this tool ID (never input or output).
+try{const key='toolmoa24.recent.v1',path='/'+config.key,old=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(key,JSON.stringify([path,...(Array.isArray(old)?old.filter(x=>x!==path&&typeof x==='string'):[])].slice(0,8)))}catch{}
+const clear=document.createElement('button');
+clear.type='button';clear.className='secondary';clear.textContent='입력 비우기';
+const submitActions=frm.querySelector('.actions');submitActions.append(clear);
+const sizeHint=document.createElement('span');sizeHint.className='help';sizeHint.textContent='Ctrl/⌘ + Enter로 실행';
+submitActions.after(sizeHint);
+function invalidate(message='입력값이 바뀌었습니다. 실행을 눌러 결과를 갱신하세요.'){
+ serial++;out.value='';copy.disabled=download.disabled=true;msg.textContent=message;
+}
+const finish=v=>{out.value=v;copy.disabled=download.disabled=!v;msg.textContent=v?'처리했습니다. 결과 '+Array.from(v).length.toLocaleString('ko-KR')+'자입니다.':'결과가 비어 있습니다.'};
+async function run(){
+ const id=++serial;msg.textContent='처리 중';out.value='';copy.disabled=download.disabled=true;
+ try{if(!frm.reportValidity())return;if(input.value.length>150000||(arg?.value.length||0)>150000)throw Error('입력은 최대 15만 자입니다.');
+ const res=await config.run(input.value,arg?.value||'');if(id!==serial)return;
+ if(typeof res!=='string'||res.length>500000)throw Error('결과가 너무 큽니다. 입력을 줄여 주세요.');finish(res)}
+ catch(e){if(id===serial)msg.textContent='입력 확인: '+(e.message||'형식을 확인해 주세요.')}
+}
+input.addEventListener('input',()=>invalidate());arg?.addEventListener('input',()=>invalidate());
+clear.onclick=()=>{input.value='';if(arg)arg.value='';invalidate('입력과 결과를 비웠습니다.');input.focus()};
+frm.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){e.preventDefault();frm.requestSubmit()}});
+frm.addEventListener('submit',e=>{e.preventDefault();run()});
+frm.addEventListener('reset',()=>{invalidate('예시를 복원합니다.');setTimeout(run,0)});
+copy.onclick=async()=>{if(!out.value||copy.disabled)return;try{await navigator.clipboard.writeText(out.value);msg.textContent='복사했습니다.'}catch{out.focus();out.select();msg.textContent='결과를 선택했습니다. 복사 단축키를 이용하세요.'}};
+download.onclick=()=>{
+ if(!out.value||download.disabled)return;
+ const ext=({'ics-event':'ics','vcard-create':'vcf','json-format':'json','csv-to-json':'json','json-to-csv':'csv','tsv-to-csv':'csv','markdown-table':'md','markdown-checklist':'md','list-to-columns':'tsv'})[config.key]||'txt';
+ const mime=({ics:'text/calendar',vcf:'text/vcard',json:'application/json',csv:'text/csv',md:'text/markdown',tsv:'text/tab-separated-values'})[ext]||'text/plain';
+ const value=(ext==='vcf'?out.value.replace(/\r?\n/g,'\r\n')+'\r\n':out.value)+(ext==='ics'?'\r\n':'');
+ const blob=new Blob([value],{type:mime+';charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=config.key+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};run()
 })();
 }
 ;(function setup(cfg) {
-  if(location.origin!==cfg.origin) return;
+  if(typeof document==='undefined'||typeof location==='undefined'||location.origin!==cfg.origin) return;
   const canonicalNode=document.querySelector('link[rel="canonical"]');
   if(!canonicalNode) return;
   const actual=location.pathname.replace(/^\/|\/$/g,'').replace(/\.html$/,'');
